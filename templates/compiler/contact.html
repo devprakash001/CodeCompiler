@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Code Compiler{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h1 class="display-4 mb-4">Contact Us</h1>
+            
+            <div class="contact-info mb-5">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-card text-center">
+                            <i class="fas fa-envelope fa-3x mb-3"></i>
+                            <h4>Email</h4>
+                            <p>support@codecompiler.com</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-card text-center">
+                            <i class="fas fa-phone fa-3x mb-3"></i>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-card text-center">
+                            <i class="fas fa-map-marker-alt fa-3x mb-3"></i>
+                            <h4>Location</h4>
+                            <p>123 Code Street, Tech City</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 class="mb-4">Send us a Message</h2>
+                <form method="post" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            {% if messages %}
+            <div class="mt-4">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-card {
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        height: 100%;
+    }
+    .contact-card i {
+        color: #007bff;
+    }
+    .contact-form {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %} 

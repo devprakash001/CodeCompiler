@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block title %}Code Editor | Code Compiler{% endblock %}
+
+{% block extra_css %}
+<style>
+    .editor-container {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 200px);
+    }
+    .editor-toolbar {
+        margin-bottom: 10px;
+    }
+    .CodeMirror {
+        height: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .preview-container {
+        height: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: white;
+        overflow: auto;
+    }
+    .preview-frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    .output-container {
+        height: 200px;
+        overflow-y: auto;
+        background: #1e1e1e;
+        color: #fff;
+        padding: 10px;
+        font-family: monospace;
+    }
+    .split-container {
+        display: flex;
+        height: 100%;
+        gap: 10px;
+    }
+    .editor-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .preview-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .progress-container {
+        display: none;
+        margin-top: 10px;
+    }
+    .progress-bar {
+        transition: width 0.3s ease;
+    }
+    .execution-time {
+        font-size: 0.8em;
+        color: #666;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+    <div class="editor-toolbar">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="code-title" class="form-control" placeholder="Code Title" value="{{ submission.title|default:'Untitled' }}">
+                    <select id="language-select" class="form-select">
+                        <option value="html" {% if submission.language == 'html' %}selected{% endif %}>HTML/CSS/JS</option>
+                        <option value="python" {% if submission.language == 'python' %}selected{% endif %}>Python</option>
+                        <option value="java" {% if submission.language == 'java' %}selected{% endif %}>Java</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 text-end">
+                <button id="save-btn" class="btn btn-primary">Save</button>
+                <button id="run-btn" class="btn btn-success">Run</button>
+            </div>
+        </div>
+        <div class="progress-container" id="progress-container">
+            <div class="progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+            </div>
+            <div class="execution-time" id="execution-time"></div>
+        </div>
+    </div>
+
+    <div class="split-container">
+        <div class="editor-section">
+            <textarea id="code-editor">{{ submission.code|default:'' }}</textarea>
+        </div>
+        <div class="preview-section" id="preview-section" style="display: none;">
+            <div class="preview-container">
+                <iframe id="preview-frame" class="preview-frame"></iframe>
+            </div>
+        </div>
+        <div class="output-section" id="output-section" style="display: {% if submission.language == 'html' %}none{% else %}block{% endif %};">
+            <div class="output-container" id="output"></div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="submission-id" value="{{ submission.id|default:'' }}">
+{% csrf_token %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize CodeMirror
+    const editor = CodeMirror.fromTextArea(document.getElementById("code-editor"), {
+        mode: "python",
+        theme: "dracula",
+        lineNumbers: true,
+        indentUnit: 4,
+        smartIndent: true,
+        lineWrapping: true,
+        autoCloseBrackets: true,
+        matchBrackets: true,
+        extraKeys: {"Ctrl-Space": "autocomplete"},
+        gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
+        foldGutter: true
+    });
+
+    // Language mode mapping
+    const languageModes = {
+        'html': 'htmlmixed',
+        'python': 'python',
+        'java': 'text/x-java'
+    };
+
+    // Update editor mode when language changes
+    document.getElementById('language-select').addEventListener('change', function() {
+        const language = this.value;
+        editor.setOption('mode', languageModes[language]);
+        
+        // Show/hide preview/output sections
+        const previewSection = document.getElementById('preview-section');
+        const outputSection = document.getElementById('output-section');
+        
+        if (language === 'html') {
+            previewSection.style.display = 'block';
+            outputSection.style.display = 'none';
+            // Update preview immediately when switching to HTML
+            updatePreview();
+        } else {
+            previewSection.style.display = 'none';
+            outputSection.style.display = 'block';
+        }
+    });
+
+    // Function to update HTML preview
+    function updatePreview() {
+        const code = editor.getValue();
+        const previewFrame = document.getElementById('preview-frame');
+        const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+        doc.open();
+        doc.write(code);
+        doc.close();
+    }
+
+    // Save code
+    document.getElementById('save-btn').addEventListener('click', function() {
+        const title = document.getElementById('code-title').value;
+        const language = document.getElementById('language-select').value;
+        const code = editor.getValue();
+        const submissionId = document.getElementById('submission-id').value;
+
+        fetch('{% url "save_code" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                title: title,
+                language: language,
+                code: code,
+                submission_id: submissionId
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (!submissionId) {
+                    document.getElementById('submission-id').value = data.submission_id;
+                }
+                alert('Code saved successfully!');
+            } else {
+                alert('Error saving code: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error saving code. Please check console for details.');
+        });
+    });
+
+    // Run code
+    document.getElementById('run-btn').addEventListener('click', function() {
+        const language = document.getElementById('language-select').value;
+        const code = editor.getValue();
+        const submissionId = document.getElementById('submission-id').value;
+        const output = document.getElementById('output');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = progressContainer.querySelector('.progress-bar');
+        const executionTime = document.getElementById('execution-time');
+
+        if (language === 'html') {
+            // Update preview for HTML/CSS/JS
+            updatePreview();
+        } else {
+            // Execute Python/Java code
+            output.textContent = 'Running...';
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+            executionTime.textContent = '';
+
+            // Start progress animation
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 5;
+                if (progress <= 90) {
+                    progressBar.style.width = `${progress}%`;
+                }
+            }, 100);
+
+            const startTime = performance.now();
+
+            fetch('{% url "execute_code" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({
+                    language: language,
+                    code: code,
+                    submission_id: submissionId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                clearInterval(progressInterval);
+                progressBar.style.width = '100%';
+                
+                const endTime = performance.now();
+                const executionTimeMs = (endTime - startTime).toFixed(2);
+                executionTime.textContent = `Execution time: ${executionTimeMs}ms`;
+
+                if (data.success) {
+                    output.textContent = data.output;
+                    if (!submissionId) {
+                        document.getElementById('submission-id').value = data.submission_id;
+                    }
+                } else {
+                    output.textContent = 'Error: ' + data.error;
+                }
+
+                // Hide progress bar after 2 seconds
+                setTimeout(() => {
+                    progressContainer.style.display = 'none';
+                }, 2000);
+            })
+            .catch(error => {
+                clearInterval(progressInterval);
+                console.error('Error:', error);
+                output.textContent = 'Error executing code. Please check console for details.';
+                progressContainer.style.display = 'none';
+            });
+        }
+    });
+
+    // Initialize based on current language
+    document.getElementById('language-select').dispatchEvent(new Event('change'));
+</script>
+{% endblock %} 

@@ -1,0 +1,294 @@
+/* Custom Admin Styles */
+:root {
+    --primary: #9774d5;
+    --secondary: #785cab;
+    --accent: #f5dd5d;
+    --primary-fg: #fff;
+    --body-bg: #f8f9fa;
+    --header-bg: var(--primary);
+    --header-color: var(--primary-fg);
+}
+
+/* Header Styling */
+#header {
+    background: var(--header-bg);
+    color: var(--header-color);
+    padding: 1rem;
+}
+
+#branding h1 {
+    color: var(--header-color);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* Dashboard Layout */
+.dashboard #content {
+    width: 100%;
+    padding: 20px;
+}
+
+.dashboard #content-main {
+    float: left;
+    width: 70%;
+}
+
+.dashboard #content-related {
+    float: right;
+    width: 28%;
+}
+
+/* Module Styling */
+.module {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.module h2, .module caption {
+    background: var(--secondary);
+    color: var(--primary-fg);
+    padding: 12px 15px;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.module .card-body {
+    padding: 15px;
+}
+
+/* Table Styling */
+.module table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.module th {
+    background: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+}
+
+.module td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.action-buttons a {
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.action-buttons .view-btn {
+    background-color: #28a745;
+}
+
+.action-buttons .edit-btn {
+    background-color: #17a2b8;
+}
+
+.action-buttons .delete-btn {
+    background-color: #dc3545;
+}
+
+/* Quick Actions */
+.actionlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actionlist li {
+    margin-bottom: 10px;
+}
+
+.actionlist a {
+    display: block;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.actionlist a:hover {
+    background: #e9ecef;
+}
+
+/* Statistics */
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--secondary);
+}
+
+.stat-card p {
+    margin: 10px 0 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard #content-main,
+    .dashboard #content-related {
+        float: none;
+        width: 100%;
+    }
+    
+    .dashboard #content-related {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .module table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons a {
+        text-align: center;
+    }
+    
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form Styling */
+.form-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.form-row:last-child {
+    border-bottom: none;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Message Styling */
+.messages {
+    margin-bottom: 20px;
+}
+
+.messages .success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.messages .error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* Navigation */
+.nav-sidebar {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-sidebar h3 {
+    margin: 0 0 15px;
+    color: var(--secondary);
+}
+
+.nav-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-sidebar li {
+    margin-bottom: 10px;
+}
+
+.nav-sidebar a {
+    display: block;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.nav-sidebar a:hover {
+    background: #f8f9fa;
+}
+
+/* Badge Styling */
+.badge {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+.badge.bg-success {
+    background-color: #28a745;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545;
+}
+
+.badge.bg-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge.bg-info {
+    background-color: #17a2b8;
+} 

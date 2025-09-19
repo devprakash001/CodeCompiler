@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Code Compiler{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto text-center">
+            <h1 class="display-4 mb-4">Welcome to Code Compiler</h1>
+            <p class="lead mb-4">Compile and run your code online with our powerful compiler. Support for Python, Java, and HTML/CSS/JS.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Code Editor</h5>
+                            <p class="card-text">Write and execute code in multiple languages with our powerful editor.</p>
+                            <a href="{% url 'editor' %}" class="btn btn-primary">Start Coding</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">About Us</h5>
+                            <p class="card-text">Learn more about our platform and mission.</p>
+                            <a href="{% url 'about' %}" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Contact Us</h5>
+                            <p class="card-text">Have questions? Get in touch with our team.</p>
+                            <a href="{% url 'contact' %}" class="btn btn-primary">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3>Features</h3>
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-box">
+                            <i class="fas fa-code fa-3x mb-3"></i>
+                            <h4>Multiple Languages</h4>
+                            <p>Support for Python, Java, and HTML/CSS/JS</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-box">
+                            <i class="fas fa-save fa-3x mb-3"></i>
+                            <h4>Save Your Code</h4>
+                            <p>Store and access your code anytime</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-box">
+                            <i class="fas fa-share-alt fa-3x mb-3"></i>
+                            <h4>Share Code</h4>
+                            <p>Share your code with others</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .feature-box {
+        padding: 20px;
+        text-align: center;
+        border-radius: 8px;
+        background: #f8f9fa;
+        transition: transform 0.3s ease;
+    }
+    .feature-box:hover {
+        transform: translateY(-5px);
+    }
+    .card {
+        transition: transform 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %} 

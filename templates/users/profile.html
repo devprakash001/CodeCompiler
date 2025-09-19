@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | Code Compiler{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">My Profile</h3>
+    </div>
+    <div class="card-body">
+        <h4>User Information</h4>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+        <p><strong>Account Type:</strong> {% if user.profile.is_admin %}Admin{% else %}Regular User{% endif %}</p>
+        <p><strong>Joined:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+        
+        <h4 class="mt-4">Recent Submissions</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Language</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for submission in submissions|slice:":5" %}
+                    <tr>
+                        <td>{{ submission.title }}</td>
+                        <td>{{ submission.get_language_display }}</td>
+                        <td>{{ submission.created_at|date:"M d, Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'edit_submission' submission.id %}" class="btn btn-sm btn-primary">Edit</a>
+                            <a href="{% url 'view_submission' submission.id %}" class="btn btn-sm btn-info">View</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No submissions yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        {% if submissions.count > 5 %}
+        <div class="text-center">
+            <a href="{% url 'list_submissions' %}" class="btn btn-outline-primary">View All Submissions</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

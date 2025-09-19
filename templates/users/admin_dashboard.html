@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Code Compiler{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Admin Dashboard</h3>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="executions-tab" data-bs-toggle="tab" data-bs-target="#executions" type="button" role="tab">
+                    Recent Executions
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab">
+                    Users
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content p-3" id="adminTabsContent">
+            <div class="tab-pane fade show active" id="executions" role="tabpanel">
+                <h4>Recent Code Executions</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Language</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Date</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for execution in executions %}
+                            <tr>
+                                <td>{{ execution.submission.user.username }}</td>
+                                <td>{{ execution.submission.get_language_display }}</td>
+                                <td>
+                                    <span class="badge bg-{% if execution.status == 'completed' %}success{% elif execution.status == 'error' %}danger{% elif execution.status == 'timeout' %}warning{% else %}info{% endif %}">
+                                        {{ execution.status|capfirst }}
+                                    </span>
+                                </td>
+                                <td>{% if execution.execution_time %}{{ execution.execution_time|floatformat:2 }}s{% else %}-{% endif %}</td>
+                                <td>{{ execution.created_at|date:"M d, Y H:i" }}</td>
+                                <td>
+                                    <a href="{% url 'view_submission' execution.submission.id %}" class="btn btn-sm btn-info">View</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No executions yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="users" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>User Management</h4>
+                    <a href="{% url 'user_management' %}" class="btn btn-primary">Manage Users</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Joined</th>
+                                <th>Submissions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.email|default:"Not provided" }}</td>
+                                <td>{% if user.profile.is_admin %}Admin{% else %}Regular User{% endif %}</td>
+                                <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                                <td>{{ user.submissions.count }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">No users found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

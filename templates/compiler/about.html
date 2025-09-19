@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | Code Compiler{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h1 class="display-4 mb-4">About Code Compiler</h1>
+            
+            <div class="about-section mb-5">
+                <h2 class="mb-3">Our Mission</h2>
+                <p class="lead">We aim to provide a powerful, secure, and user-friendly platform for developers to write, compile, and run code online.</p>
+            </div>
+
+            <div class="about-section mb-5">
+                <h2 class="mb-3">Our Team</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="team-member text-center">
+                            <div class="team-member-img mb-3">
+                                <i class="fas fa-user-circle fa-5x"></i>
+                            </div>
+                            <h4>John Doe</h4>
+                            <p class="text-muted">Lead Developer</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="team-member text-center">
+                            <div class="team-member-img mb-3">
+                                <i class="fas fa-user-circle fa-5x"></i>
+                            </div>
+                            <h4>Jane Smith</h4>
+                            <p class="text-muted">UI/UX Designer</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="team-member text-center">
+                            <div class="team-member-img mb-3">
+                                <i class="fas fa-user-circle fa-5x"></i>
+                            </div>
+                            <h4>Mike Johnson</h4>
+                            <p class="text-muted">Security Expert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section mb-5">
+                <h2 class="mb-3">Our Technology</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="tech-card">
+                            <i class="fas fa-shield-alt fa-3x mb-3"></i>
+                            <h4>Secure Execution</h4>
+                            <p>Code runs in isolated Docker containers with resource limits</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="tech-card">
+                            <i class="fas fa-code fa-3x mb-3"></i>
+                            <h4>Multiple Languages</h4>
+                            <p>Support for Python, Java, and HTML/CSS/JS</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="tech-card">
+                            <i class="fas fa-save fa-3x mb-3"></i>
+                            <h4>Code Storage</h4>
+                            <p>Save and manage your code submissions</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="tech-card">
+                            <i class="fas fa-history fa-3x mb-3"></i>
+                            <h4>Execution History</h4>
+                            <p>View your code execution history and results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-section {
+        padding: 30px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+    .team-member {
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .team-member-img {
+        color: #007bff;
+    }
+    .tech-card {
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        height: 100%;
+    }
+    .tech-card i {
+        color: #007bff;
+    }
+</style>
+{% endblock %} 

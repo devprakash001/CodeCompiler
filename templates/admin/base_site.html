@@ -1,0 +1,163 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        Code Compiler Administration
+    </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div id="content-main">
+        <div class="module">
+            <table>
+                <caption>
+                    <a href="{% url 'admin:compiler_contactmessage_changelist' %}" class="section">Recent Contact Messages</a>
+                </caption>
+                {% for message in recent_messages %}
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:compiler_contactmessage_change' message.id %}">
+                            {{ message.subject }} - {{ message.name }}
+                        </a>
+                    </th>
+                    <td class="message-preview">{{ message.message }}</td>
+                    <td>{{ message.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {% if not message.is_read %}
+                        <span class="badge bg-warning">New</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-buttons">
+                        <a href="{% url 'admin:compiler_contactmessage_change' message.id %}" class="view-btn">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{% url 'admin:compiler_contactmessage_delete' message.id %}" class="delete-btn">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No recent messages</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="module">
+            <table>
+                <caption>
+                    <a href="{% url 'admin:auth_user_changelist' %}" class="section">Recent Users</a>
+                </caption>
+                {% for user in recent_users %}
+                <tr>
+                    <th scope="row">
+                        <a href="{% url 'admin:auth_user_change' user.id %}">
+                            {{ user.username }}
+                        </a>
+                    </th>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.date_joined|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {% if user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-buttons">
+                        <a href="{% url 'admin:auth_user_change' user.id %}" class="view-btn">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{% url 'admin:auth_user_change' user.id %}" class="edit-btn">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{% url 'admin:auth_user_delete' user.id %}" class="delete-btn">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No recent users</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <div id="content-related">
+        <div class="nav-sidebar">
+            <h3>Quick Actions</h3>
+            <ul class="actionlist">
+                <li>
+                    <a href="{% url 'admin:compiler_contactmessage_changelist' %}">
+                        <i class="fas fa-envelope"></i> View all messages
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin:auth_user_add' %}">
+                        <i class="fas fa-user-plus"></i> Add new user
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin:compiler_submission_changelist' %}">
+                        <i class="fas fa-code"></i> View all submissions
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin:auth_user_changelist' %}?is_active__exact=0">
+                        <i class="fas fa-user-slash"></i> View inactive users
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin:compiler_contactmessage_changelist' %}?is_read__exact=0">
+                        <i class="fas fa-envelope-open"></i> View unread messages
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="module">
+            <h2>Statistics</h2>
+            <div class="statistics">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p>{{ total_users }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <p>{{ active_users }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Inactive Users</h3>
+                    <p>{{ inactive_users }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Messages</h3>
+                    <p>{{ total_messages }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Unread Messages</h3>
+                    <p>{{ unread_messages }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Submissions</h3>
+                    <p>{{ total_submissions }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
